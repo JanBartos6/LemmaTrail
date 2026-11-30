@@ -5,7 +5,7 @@ status: proposed
 evidence_type: derivation
 route_ids: []
 depends_on: [rhombitrihexagonal-identifying-code-density]
-source_ids: [sampaio-2026, timur-2026]
+source_ids: [sampaio-2026, timur-2026, timur-2026-lean]
 authors:
   - name: Timur Bakhodirkhodzhaev
     github: TimurAutomation
@@ -55,6 +55,10 @@ Use the graph-ball boundary subsequence justified by polynomial growth, as detai
 - Pinned manuscript, certificates and verification instructions: https://github.com/TimurAutomation/identifying-codes-archimedean/tree/2f358e09c24d79ef5107532e25eb300a4276f45a
 - Release: https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0
 
+- Lean 4.36 supplement (pinned): https://github.com/TimurAutomation/identifying-codes-archimedean/tree/f97a85610b780c3f69b3759f91c6baf2e9e4d61a/formalization
+
+The theorem `RhombIntegrated.density_lower_approx` proves the unrestricted graph-ball limsup lower bound on the coordinate graph for every identifying code and valid center: for natural p, q, R with 30p < 11q, there is r ≥ R with p |B_r| < q |C ∩ B_r|. All ten modules compiled locally without `sorry`; the theorem depends on five disclosed `native_decide` computational axioms in addition to standard axioms. The matching upper bound remains the cited mathematical result and periodic witness, not a fully formalized upper-density theorem.
+
 The release reports 23/23 portable checks across the four-grid study. This is not a count of independent proofs. The candidate is computationally assisted; no claim of a complete kernel-only Lean proof is made.
 
 # Branch Point
@@ -63,7 +67,7 @@ None; this is a new problem workspace.
 
 # Gap
 
-Independent mathematical review of the local certificate's domain coverage and the boundary argument is pending. Full Lean globalization is unfinished. Global priority is not established. No reviewed flags are asserted.
+Independent mathematical review of the local certificate's domain coverage and the boundary argument is pending. The lower-bound globalization now compiles in Lean; removing the five computational axioms, independently checking statement equivalence, and formalizing the upper-density argument remain pending. Global priority is not established. No reviewed flags are asserted.
 
 # Next Step
 

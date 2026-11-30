@@ -3,7 +3,7 @@ id: rhombitrihexagonal-identifying-code-density
 title: Minimum identifying-code density of the rhombitrihexagonal grid
 status: proposed
 area: graph theory and combinatorics
-source_ids: [sampaio-2026]
+source_ids: [sampaio-2026, timur-2026-lean]
 authors:
   - name: Rudini Sampaio
     github: null
@@ -34,6 +34,8 @@ The bounds reported by Sampaio are 1/3 and 11/30. The accompanying proposal give
 - Rudini Sampaio, Identifying codes in Archimedean grids, arXiv:2610.32192v4, https://arxiv.org/abs/2610.32192v4
 - Candidate manuscript and certificates: https://github.com/TimurAutomation/identifying-codes-archimedean/tree/2f358e09c24d79ef5107532e25eb300a4276f45a
 
+- Lean lower-bound supplement: https://github.com/TimurAutomation/identifying-codes-archimedean/tree/f97a85610b780c3f69b3759f91c6baf2e9e4d61a/formalization
+
 # Known Equivalent Forms
 
 None asserted.
@@ -44,4 +46,4 @@ None asserted.
 
 # Notes
 
-The proposal is computationally assisted, not independently reviewed or fully Lean-formalized. All text here is a new concise summary; source documents retain their original licenses.
+The proposal is computationally assisted and not independently reviewed. The unrestricted graph-ball lower bound for the coordinate graph is now formalized in Lean 4.36 without `sorry`, subject to five explicitly disclosed `native_decide` computational axioms. This is not a complete kernel-only formalization; formal upper-density and geometric statement-equivalence checks remain pending. All text here is a new concise summary; source documents retain their original licenses.
