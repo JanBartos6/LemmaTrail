@@ -30,7 +30,7 @@ Consider masks contained in a rectangle, containing its complete boundary, and c
 # Sources
 
 - BICKLE-A291775: https://oeis.org/A291775 ; original finite carpet problem, already solved.
-- PERFORATED-2026: Timur Bakhodirkhodzhaev, 2026, structural paper and F proof in https://github.com/TimurAutomation/perforated-grid-domination/tree/062c2ab08b7403a717ee6cf2401b9478ecb0086a .
+- PERFORATED-2026: Timur Bakhodirkhodzhaev, 2026, [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/structural-paper.pdf); [detailed construction](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/arbitrary-masks-and-separation.md).
 
 # Known results and continuation
 

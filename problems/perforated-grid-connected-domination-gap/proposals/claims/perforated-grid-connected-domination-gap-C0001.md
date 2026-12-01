@@ -25,37 +25,74 @@ review:
 
 # Statement
 
-For every nonnegative integer M there is a connected coarse mask containing the entire boundary of a rectangle of coarse width 11 whose perforated Manhattan graph has independent domination number at least M larger than its ordinary domination number.
+For every nonnegative integer $K$, there exists a connected finite coarse mask containing the entire boundary of a rectangle of coarse width $11$ such that its perforated Manhattan graph $G$ satisfies $i(G)-\gamma(G)\ge K$. Here $\gamma$ and $i$ denote ordinary and independent domination numbers.
 
 # Dependencies
 
-The exact graph, frame and domination definitions are in the pinned source. The original OEIS A291775 problem is an acknowledged solved baseline, not the result claimed here.
+Replace each occupied coarse cell $(a,b)$ by the eight points $(3a+u,3b+v)$ with $u,v\in\{0,1,2\}$ and $(u,v)\ne(1,1)$. Edges join vertices at Manhattan distance one. A dominating set meets every closed neighborhood; an independent dominating set also contains no edge. Each eight-cell ring is connected, and adjacent occupied coarse cells are joined by fine-grid edges.
+
+The original finite carpet problem is a known solved baseline (OEIS A291775), not the theorem asserted here.
 
 # Derivation
 
-## Step C1
+## Step C1 — Construction
 
-The published formal target gives, for every integer n >= 1, a connected coarse mask H_n of width 11, height 10n+2 and cardinality 56n+22, containing the complete rectangular boundary. The theorem includes a coarse walk from (0,0) to every occupied point. The eight-cell rings are connected, and adjacent coarse cells have fine-grid edges between rings, so the fine graph is connected.
+Let $M$ be the complete coarse $7\times8$ perimeter together with the nine cells
 
-## Step C2
+$$
+\{(1,2),(2,2),(2,4),(3,2),(3,3),(3,4),(3,5),(4,3),(4,4)\}.
+$$
 
-The same target constructs an ordinary dominating set of cardinality at most 116n+46 and proves every independent dominating set has cardinality at least 117n+44-floor(n/2). Thus i(G)-gamma(G) >= ceil(n/2)-2. Choosing n=2M+4 proves the statement.
+It has 35 coarse cells. For $n\ge1$, take the complete perimeter of $[0,10]\times[0,10n+1]$; insert $M+(2,2+10j)$ and the connector $(1,3+10j)$ for each $0\le j<n$. The resulting mask $H_n$ contains $56n+22$ cells: $20n+22$ perimeter cells, $35n$ module cells, and $n$ connectors. Every module attaches to the left frame through its connector. Thus $H_n$ is connected, and so is its fine graph.
+
+The module touches its exterior only across the west face of its coarse cell $(0,1)$ (before translation).
+
+## Step C2 — Finite interface lemma
+
+The verified finite lemma gives an ordinary dominating set of 74 vertices in the fine graph of $M$ containing $(0,5)$. Every independent subset of the fine graph of $M$ dominating all vertices outside the relaxed interface $R=\{(0,3),(0,4),(0,5)\}$ has at least 75 vertices. Thus arbitrary external domination along that interface cannot evade this lower bound. The formal certificate and explicit witness are linked below.
+
+## Step C3 — Ordinary upper bound
+
+Select two diagonal corners in each frame cell and two additional extreme corners for the rectangle. Select the 74-vertex witness in every module and two diagonal corners in each connector; the remaining connector corners are dominated by the frame and module. This yields
+
+$$
+\gamma(G(H_n))\le 2(20n+22)+2+76n=116n+46.
+$$
+
+## Step C4 — Independent lower bound
+
+Any independent dominating set selects at least $75n$ vertices in the modules, by Step C2. The remainder has $21n+22$ coarse cells. Each cell has four side-midpoint ports, at most two of which can be dominated by one selected remainder vertex when counted over all remainder ports. At most $n$ remainder ports are dominated from modules (one per interface). Consequently,
+
+$$
+i(G(H_n))\ge75n+2(21n+22)-\lfloor n/2\rfloor
+=117n+44-\lfloor n/2\rfloor.
+$$
+
+Subtracting the ordinary upper bound gives
+
+$$
+i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2.
+$$
+
+Choose $n=2K+4$. The stated gap follows. Neither inequality claims the exact minimum for the entire family.
 
 # Evidence and reproducibility
 
-- [Detailed proof and graph model](https://github.com/TimurAutomation/perforated-grid-domination/blob/062c2ab08b7403a717ee6cf2401b9478ecb0086a/publication/M11-F.md).
-- [Exact Challenge](https://github.com/TimurAutomation/perforated-grid-domination/blob/062c2ab08b7403a717ee6cf2401b9478ecb0086a/ChallengeConnectedFrame.lean) and [Solution, M11ConnectedFrame.main](https://github.com/TimurAutomation/perforated-grid-domination/blob/062c2ab08b7403a717ee6cf2401b9478ecb0086a/SolutionConnectedFrame.lean).
-- [Comparator configuration](https://github.com/TimurAutomation/perforated-grid-domination/blob/062c2ab08b7403a717ee6cf2401b9478ecb0086a/verification/comparator-connected-frame.json) and [successful check](https://github.com/TimurAutomation/perforated-grid-domination/blob/062c2ab08b7403a717ee6cf2401b9478ecb0086a/verification/connected-frame-check.log).
-- [Clean-build and verification record](https://github.com/TimurAutomation/perforated-grid-domination/blob/062c2ab08b7403a717ee6cf2401b9478ecb0086a/verification/CLEAN-BUILD.md). Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The original source reports both kernels accepted the exact connected-frame target and its complete Comparator run exited zero; wrong and admitted target controls were rejected. Use the pinned repository replay instructions to reproduce.
+- [Research article](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/structural-paper.pdf) and [detailed mathematical construction](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/arbitrary-masks-and-separation.md).
+- [Finite interface lemma and construction proof](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/verification/CONNECTED-FRAME-GAP.md).
+- [Independent formal statement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/ChallengeConnectedFrame.lean) and [formal proof](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/SolutionConnectedFrame.lean).
+- [Comparison configuration](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/verification/comparator-connected-frame.json) and [successful verification record](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/verification/connected-frame-check.log).
+
+The independent formal statement and solution agree; both NanoDa and the default exported Lean kernel accepted the exact target. The permitted axioms are propext, Classical.choice, and Quot.sound. The current research repository preserves the original checked Lean source bytes.
 
 # Branch Point
 
-None. This is a distinct extension of the known original carpet result.
+None; this is a distinct extension of the known original carpet result.
 
 # Gap
 
-No claim of a world-first result or external human review is made. The author-supplied formal evidence needs independent review by this project. The minimum possible width is not determined by the theorem. The separate module-system port is not part of this verified snapshot.
+The minimum possible coarse width for an unbounded gap remains undetermined by this theorem. The supplied proof evidence has not yet been independently reviewed by LemmaTrail; no priority or human peer-review claim is made.
 
 # Next Step
 
-Check the exact Challenge/Solution correspondence and the two inequalities against the published construction. For further research, compare the structural criterion for narrower frames before attempting an optimal-width result; establish the literature status before labeling any new question open.
+Review the finite relaxed-interface lemma and the port-counting lower bound against the pinned formal statement. Further work may investigate smaller widths after establishing the relevant literature status.
