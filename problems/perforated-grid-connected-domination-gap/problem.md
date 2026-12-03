@@ -30,11 +30,11 @@ Consider masks contained in a rectangle, containing its complete boundary, and c
 # Sources
 
 - BICKLE-A291775: https://oeis.org/A291775 ; original finite carpet problem, already solved.
-- PERFORATED-2026: Timur Bakhodirkhodzhaev, 2026, [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/structural-paper.pdf); [detailed construction](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/arbitrary-masks-and-separation.md).
+- PERFORATED-2026: Timur Bakhodirkhodzhaev, 2026, [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/structural-paper.pdf); [unified statement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/ChallengeAll.lean); [finite certificate and reader program](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/publication/reader-rup.py).
 
 # Known results and continuation
 
-The published width-11 unbounded-gap result is recorded in the accompanying proposed claim, with an exact Lean target and verification evidence. A narrower-width analysis is a possible continuation; its open/novel status has not been established. Ordinary Manhattan adjacency is used here, not king adjacency.
+The published width-11 unbounded-gap result is recorded in the accompanying proposed claim, with the exact Lean target M11ConnectedFrame.main, explicit finite witness and a portable certificate of the relaxed-interface lower bound. A narrower-width analysis is a possible continuation; its open/novel status has not been established. Ordinary Manhattan adjacency is used here, not king adjacency.
 
 # Initial route
 
